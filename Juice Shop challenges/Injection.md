@@ -5,7 +5,7 @@ I'm following the chapter "Understanding Website Application Security" from "The
 
 First up was the Login Admin Challenge.
 
-![Login Admin Challenge](Juice%20Shop%20challenges/Images/SS01.png)
+![Login Admin Challenge](Images/SS01.png)
 
 First thing first when working with web apps, we fireup burp suite and set up our foxyproxy.  I'm going to assume you already know how to do that.  If not, I'm sure you can find a quick start guide on the interwebs somewheres.
 
@@ -15,20 +15,20 @@ After some poking around the site, we come across a login page.  Of course, we g
 
 Once we get it in Repeater we can send it again and see the response for the failed login attempt.  Let's see first if this is vulnerable to injection at all.  We add a `'` to the end of the email and send it again in the image below.
 
-![Request with the SQL Error](/Images/SS03.png)
+![Request with the SQL Error](Images/SS03.png)
 
 And look what we get back.  This actually also pinged the challenge "Error Handling" (shown below).  But this actually tells us the sql statement that is going to be used.  Now we can simply craft our exploit and inject it and see if we are successful.
 
-![Error Handling Challenge](/Images/SS05.png)
+![Error Handling Challenge](Images/SS05.png)
 
 `test@test.com' OR 1=1; --';` - This can go into the email field, inside quotes from burp or just like this in the username field on the site.
 
-![Successful Admin Login](/Images/SS04.png)
+![Successful Admin Login](Images/SS04.png)
 
 It works!  Lets try it on the website now.
 
-![Successful Admin Login](/Images/SS06.png)
+![Successful Admin Login](Images/SS06.png)
 
-![Successful Admin Login](/Images/SS07.png)
+![Successful Admin Login](Images/SS07.png)
 
 As we can see, the injection works as expected and we are now logged in as admin.  
