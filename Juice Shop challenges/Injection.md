@@ -5,7 +5,7 @@ I'm following the chapter "Understanding Website Application Security" from "The
 
 First up was the Login Admin Challenge.
 
-![Login Admin Challenge](/Images/SS01.png)
+![Login Admin Challenge](Juice-Box/Images/SS01.png)
 
 First thing first when working with web apps, we fireup burp suite and set up our foxyproxy.  I'm going to assume you already know how to do that.  If not, I'm sure you can find a quick start guide on the interwebs somewheres.
 
