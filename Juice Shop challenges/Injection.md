@@ -11,7 +11,7 @@ First thing first when working with web apps, we fireup burp suite and set up ou
 
 After some poking around the site, we come across a login page.  Of course, we give it a try.  No luck on the test shot but there never is.  We want the request in burp suite.  So we grab it and send it to Repeater.
 
-![Original Failed Login Request](/Images/SS02.png)
+![Original Failed Login Request](Images/SS02.png)
 
 Once we get it in Repeater we can send it again and see the response for the failed login attempt.  Let's see first if this is vulnerable to injection at all.  We add a `'` to the end of the email and send it again in the image below.
 
