@@ -31,4 +31,8 @@ It works!  Lets try it on the website now.
 
 ![Successful Admin Login](Images/SS07.png)
 
-As we can see, the injection works as expected and we are now logged in as admin.  
+As we can see, the injection works as expected and we are now logged in as admin.  After some playing around as well, I found that this also works with the following in the email...
+
+`test@test.com' OR 1=1;`
+
+Turns out you don't need all that extra stuff with this one.  But just this one or any of them?  This has been my hardest struggle with injection, especially when it involves SQL.  There are so many flavors and whatnot that it's hard to pin down which syntax will work and which won't.  
